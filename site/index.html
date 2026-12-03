@@ -39,6 +39,8 @@
                 <rect width="400" height="190" fill="url(#fade-grad)"/>
             </mask>
             <!-- Oar blades end under water, never below the picture. -->
+            <!-- Hulls darken towards the keel. -->
+            <linearGradient id="hull-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hs-top"/><stop offset="0.45" class="hs-top"/><stop offset="1" class="hs-bottom"/></linearGradient>
             <clipPath id="below-sea"><rect x="-60" y="-60" width="520" height="238"/></clipPath>
             <clipPath id="sail-clip"><path d="M142 42 L238 42 Q246 76 236 108 Q190 116 144 108 Q134 76 142 42 Z"/></clipPath>
             <clipPath id="sail-gokstad"><path d="M132 34 L260 34 Q270.2 71 258 108 Q196 116 134 108 Q121.8 71 132 34 Z"/></clipPath>
@@ -57,6 +59,7 @@
         <g class="ship ship-longship">
             <!-- Mast, yard and stays to the stem and stern posts. -->
             <path class="mast" d="M188 30 h4 v104 h-4 Z"/>
+            <path class="rope shroud" d="M190 34 L160 128.8 M190 34 L172 129.4 M190 34 L208 130 M190 34 L220 129.7"/>
             <path class="rope" d="M190 32 L341 86 M190 32 L63 92"/>
             <path class="rope" d="M146 106 L124 124 M234 106 L256 124"/>
             <g clip-path="url(#sail-clip)">
@@ -65,8 +68,11 @@
                 <rect class="sail-b" x="176" y="40" width="14" height="80"/>
                 <rect class="sail-b" x="204" y="40" width="14" height="80"/>
                 <rect class="sail-b" x="232" y="40" width="14" height="80"/>
+                <path class="sail-edge" d="M142 42 L238 42 Q246 76 236 108 Q190 116 144 108 Q134 76 142 42 Z"/>
             </g>
             <path class="yard" d="M136 41 L244 41"/>
+            <path class="vane-pole" d="M190 20 v10"/>
+            <path class="vane" d="M190 20 h9 q3 0 3 3 v1 l-3 2 l-2 -2 l-2 2 l-2 -2 l-3 2 Z"/>
             <!-- Rowers, hip at 0,0, face the stern; only head and shoulders show
                  above the shields. Colours come from --r-* variables per rower. -->
             <g transform="translate(122 134.7) scale(1.2)"><g class="rower helm" transform="rotate(-3)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
@@ -93,10 +99,17 @@
             <path class="hull" d="M74 118 Q200 142 326 118 C322 146 300 162 268 165 L132 165 C100 162 78 146 74 118 Z"/>
             <path class="strake" d="M78 129 Q200 153 322 129 M86 141 Q200 163 314 141 M100 152 Q200 170 300 152"/>
             <path class="rail" d="M74 118 Q200 142 326 118"/>
+            <path class="topstrake" d="M74 118 Q200 142 326 118 L322 128.8 Q200 147.6 78 128.8 Z"/>
+            <path class="rivets" d="M86.7 132.3h.01M95.5 133.5h.01M104.2 134.6h.01M112.9 135.6h.01M121.6 136.5h.01M130.3 137.3h.01M139 138.1h.01M147.7 138.7h.01M156.4 139.2h.01M165.2 139.6h.01M173.9 140h.01M182.6 140.2h.01M191.3 140.4h.01M200 140.4h.01M208.7 140.4h.01M217.4 140.2h.01M226.1 140h.01M234.8 139.6h.01M243.6 139.2h.01M252.3 138.7h.01M261 138.1h.01M269.7 137.3h.01M278.4 136.5h.01M287.1 135.6h.01M295.8 134.6h.01M304.5 133.5h.01M313.3 132.3h.01M94.2 144.1h.01M102.4 144.9h.01M110.5 145.7h.01M118.6 146.4h.01M126.8 147h.01M134.9 147.6h.01M143 148.1h.01M151.2 148.5h.01M159.3 148.9h.01M167.5 149.2h.01M175.6 149.4h.01M183.7 149.6h.01M191.9 149.7h.01M200 149.7h.01M208.1 149.7h.01M216.3 149.6h.01M224.4 149.4h.01M232.5 149.2h.01M240.7 148.9h.01M248.8 148.5h.01M257 148.1h.01M265.1 147.6h.01M273.2 147h.01M281.4 146.4h.01M289.5 145.7h.01M297.6 144.9h.01M305.8 144.1h.01M107.1 154.6h.01M114.2 155.1h.01M121.4 155.5h.01M128.5 155.9h.01M135.7 156.3h.01M142.8 156.6h.01M150 156.9h.01M157.1 157.2h.01M164.3 157.4h.01M171.4 157.6h.01M178.6 157.7h.01M185.7 157.8h.01M192.9 157.9h.01M200 157.9h.01M207.1 157.9h.01M214.3 157.8h.01M221.4 157.7h.01M228.6 157.6h.01M235.7 157.4h.01M242.9 157.2h.01M250 156.9h.01M257.2 156.6h.01M264.3 156.3h.01M271.5 155.9h.01M278.6 155.5h.01M285.8 155.1h.01M292.9 154.6h.01"/>
+            <path class="keel" d="M326 118 C322 146.2 300 162 268 165 L132 165 C100 162 78 146.2 74 118"/>
+            <path class="foam" d="M298.7 151 q8 -5 16 -2 M306.7 153 q7 -4 14 -1 M86 153 q-6 -3 -14 -1"/>
             <!-- Stem with a dragon head, stern with a curl. -->
             <path class="prow" d="M318 126 C334 120 344 104 343 86"/>
             <path class="dragon" d="M338 92 C335 80 338 68 348 64 L356 62 C360 61 366 64 368 68 L360 69 L366 74 C360 76 354 74 350 78 C347 82 347 88 348 94 Z"/>
             <path class="dragon" d="M346 66 L341 56 L351 63 Z"/>
+            <path class="dragon" d="M340 90 l-5 -1 l4 -3 l-5 -1 l4 -3 l-5 -2 l4 -3 l-4 -3 l4 -2 l-3 -4 l5 2"/>
+            <path class="teeth" d="M359 69.5 l1.5 2 l1.5 -2 l1.5 2"/>
+            <path class="tongue" d="M362 72 l7 2 m0 0 l2 -2 m-2 2 l2 2"/>
             <circle class="eye" cx="354" cy="66.5" r="1.3"/>
             <path class="prow" d="M82 126 C66 120 57 106 60 92 C62 82 74 80 74 89 C74 95 66 95 67 89"/>
             <g class="shields">
@@ -109,9 +122,10 @@
                 <circle cx="268" cy="124.5" r="9"/>
                 <circle cx="294" cy="121.3" r="9" class="alt"/>
             </g>
+            <g class="paint"><path class="paint-quarter" d="M112 122.1 V113.9 A8.2 8.2 0 0 1 120.2 122.1 Z M112 122.1 V130.3 A8.2 8.2 0 0 1 103.8 122.1 Z"/><path class="paint-half" d="M138 116.9 A8.2 8.2 0 0 1 138 133.3 Z"/><path class="paint-quarter" d="M164 127 V118.8 A8.2 8.2 0 0 1 172.2 127 Z M164 127 V135.2 A8.2 8.2 0 0 1 155.8 127 Z"/><path class="paint-half" d="M190 119.7 A8.2 8.2 0 0 1 190 136.1 Z"/><path class="paint-quarter" d="M216 127.8 V119.6 A8.2 8.2 0 0 1 224.2 127.8 Z M216 127.8 V136 A8.2 8.2 0 0 1 207.8 127.8 Z"/><path class="paint-half" d="M242 118.5 A8.2 8.2 0 0 1 242 134.9 Z"/><path class="paint-quarter" d="M268 124.5 V116.3 A8.2 8.2 0 0 1 276.2 124.5 Z M268 124.5 V132.7 A8.2 8.2 0 0 1 259.8 124.5 Z"/><path class="paint-half" d="M294 113.1 A8.2 8.2 0 0 1 294 129.5 Z"/></g>
             <g class="bosses">
                 <circle cx="112" cy="122.1" r="2.2"/><circle cx="138" cy="125.1" r="2.2"/><circle cx="164" cy="127" r="2.2"/><circle cx="190" cy="127.9" r="2.2"/><circle cx="216" cy="127.8" r="2.2"/><circle cx="242" cy="126.7" r="2.2"/><circle cx="268" cy="124.5" r="2.2"/><circle cx="294" cy="121.3" r="2.2"/>
-            </g>
+            <circle class="glint" cx="111.3" cy="121.4" r="0.7"/><circle class="glint" cx="137.3" cy="124.4" r="0.7"/><circle class="glint" cx="163.3" cy="126.3" r="0.7"/><circle class="glint" cx="189.3" cy="127.2" r="0.7"/><circle class="glint" cx="215.3" cy="127.1" r="0.7"/><circle class="glint" cx="241.3" cy="126" r="0.7"/><circle class="glint" cx="267.3" cy="123.8" r="0.7"/><circle class="glint" cx="293.3" cy="120.6" r="0.7"/></g>
             <!-- Oars pivot in their ports (0,0), cut in the top strake just under the
                  rail and the shields, as on the Gokstad and Oseberg ships. They and
                  the rowers share one stroke. -->
@@ -122,13 +136,14 @@
             <g transform="translate(229 136.4)"><g class="oar" transform="rotate(4)"><path class="loom" d="M0 -4 L0 48"/><path class="blade" d="M-2.6 35 Q-3.6 46 0 53 Q3.6 46 2.6 35 Z"/></g></g>
             <g transform="translate(255 134.7)"><g class="oar" transform="rotate(4)"><path class="loom" d="M0 -4 L0 48"/><path class="blade" d="M-2.6 35 Q-3.6 46 0 53 Q3.6 46 2.6 35 Z"/></g></g>
             <g transform="translate(281 132)"><g class="oar" transform="rotate(4)"><path class="loom" d="M0 -4 L0 48"/><path class="blade" d="M-2.6 35 Q-3.6 46 0 53 Q3.6 46 2.6 35 Z"/></g></g>
-            <path class="steer" d="M91 119 L72 178"/>
+            <path class="tiller" d="M91 119 l9 -2"/><path class="steer" d="M91 119 L72 178"/>
             <path class="steer-blade" d="M78 158 C72 160 66 172 67 184 L74 186 C78 176 80 168 82 160 Z"/>
         </g>
         <g class="ship ship-gokstad sailing">
             <!-- The Gokstad ship (c. 890), under sail: the oar holes shut, shields painted yellow and black along the whole rail, as found in the mound. The stems are plain. -->
             <path class="rope" d="M196 24 L351 70 M196 24 L49 74 M134 104 L112 124.6 M258 104 L282 125.3"/>
             <path class="mast" d="M194 22 h4 v116 h-4 Z"/>
+            <path class="rope shroud" d="M196 26 L166 129.2 M196 26 L178 129.7 M196 26 L214 129.9 M196 26 L226 129.5"/>
             <g class="billow" clip-path="url(#sail-gokstad)">
                 <rect class="sail-a" x="112" y="32" width="168" height="88"/>
                 <rect class="sail-b" x="132" y="50.4" width="16" height="16.4"/>
@@ -151,8 +166,11 @@
                 <rect class="sail-b" x="244" y="34" width="16" height="16.4"/>
                 <rect class="sail-b" x="244" y="66.8" width="16" height="16.4"/>
                 <rect class="sail-b" x="244" y="99.6" width="16" height="16.4"/>
+                <path class="sail-edge" d="M132 34 L260 34 Q270.2 71 258 108 Q196 116 134 108 Q121.8 71 132 34 Z"/>
             </g>
             <path class="yard" d="M126 33 L266 33"/>
+            <path class="vane-pole" d="M196 12 v10"/>
+            <path class="vane" d="M196 12 h9 q3 0 3 3 v1 l-3 2 l-2 -2 l-2 2 l-2 -2 l-3 2 Z"/>
             <g transform="translate(150 136.3) scale(1.2)"><g class="rower fair still" transform="rotate(4)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
             <g transform="translate(232 137.3) scale(1.2)"><g class="rower helm alt still" transform="rotate(2)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
             <g transform="translate(276 134) scale(-1.2 1.2)"><g class="rower dark still" transform="rotate(0)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
@@ -160,6 +178,10 @@
             <path class="hull" d="M58 116 Q200 144 342 116 C337.5 146 308.1 163 272 166 L128 166 C91.9 163 62.5 146 58 116 Z"/>
             <path class="strake" d="M62.5 127.5 Q200 149.4 337.5 127.5 M71.6 140.5 Q200 155.5 328.4 140.5 M87.3 152 Q200 160.9 312.7 152"/>
             <path class="rail" d="M58 116 Q200 144 342 116"/>
+            <path class="topstrake" d="M58 116 Q200 144 342 116 L337.5 127.5 Q200 149.4 62.5 127.5 Z"/>
+            <path class="rivets" d="M71.4 131.1h.01M80.3 132.3h.01M89.1 133.5h.01M98 134.6h.01M106.9 135.6h.01M115.8 136.5h.01M124.6 137.4h.01M133.5 138.1h.01M142.4 138.7h.01M151.2 139.3h.01M160.1 139.7h.01M169 140.1h.01M177.8 140.4h.01M186.7 140.5h.01M195.6 140.6h.01M204.4 140.6h.01M213.3 140.5h.01M222.2 140.4h.01M231 140.1h.01M239.9 139.7h.01M248.8 139.3h.01M257.6 138.7h.01M266.5 138.1h.01M275.4 137.4h.01M284.2 136.5h.01M293.1 135.6h.01M302 134.6h.01M310.9 133.5h.01M319.7 132.3h.01M328.6 131.1h.01M79.9 143.6h.01M88.2 144.5h.01M96.5 145.3h.01M104.8 146.1h.01M113 146.8h.01M121.3 147.4h.01M129.6 147.9h.01M137.9 148.4h.01M146.2 148.9h.01M154.5 149.2h.01M162.7 149.6h.01M171 149.8h.01M179.3 150h.01M187.6 150.1h.01M195.9 150.2h.01M204.1 150.2h.01M212.4 150.1h.01M220.7 150h.01M229 149.8h.01M237.3 149.6h.01M245.5 149.2h.01M253.8 148.9h.01M262.1 148.4h.01M270.4 147.9h.01M278.7 147.4h.01M287 146.8h.01M295.2 146.1h.01M303.5 145.3h.01M311.8 144.5h.01M320.1 143.6h.01M94.5 154.8h.01M101.8 155.3h.01M109.1 155.8h.01M116.3 156.2h.01M123.6 156.6h.01M130.9 157h.01M138.2 157.3h.01M145.4 157.6h.01M152.7 157.9h.01M160 158.1h.01M167.3 158.3h.01M174.5 158.4h.01M181.8 158.5h.01M189.1 158.6h.01M196.4 158.6h.01M203.6 158.6h.01M210.9 158.6h.01M218.2 158.5h.01M225.5 158.4h.01M232.7 158.3h.01M240 158.1h.01M247.3 157.9h.01M254.6 157.6h.01M261.8 157.3h.01M269.1 157h.01M276.4 156.6h.01M283.7 156.2h.01M290.9 155.8h.01M298.2 155.3h.01M305.5 154.8h.01"/>
+            <path class="keel" d="M342 116 C337.5 146 308.1 163 272 166 L128 166 C91.9 163 62.5 146 58 116"/>
+            <path class="foam" d="M310.3 151.1 q8 -5 16 -2 M318.3 153.1 q7 -4 14 -1 M70 153.1 q-6 -3 -14 -1"/>
             <path class="prow" d="M332 124 C346 118 354 100 352 80 C351 74 354 70 358 68"/>
             <path class="prow" d="M68 124 C54 118 46 102 48 84 C49 78 46 74 42 72"/>
             <g class="ports shut"><circle cx="96" cy="131.5" r="2.2"/><circle cx="111" cy="133.5" r="2.2"/><circle cx="126" cy="135.2" r="2.2"/><circle cx="141" cy="136.6" r="2.2"/><circle cx="156" cy="137.7" r="2.2"/><circle cx="171" cy="138.4" r="2.2"/><circle cx="186" cy="138.9" r="2.2"/><circle cx="201" cy="139" r="2.2"/><circle cx="216" cy="138.8" r="2.2"/><circle cx="231" cy="138.3" r="2.2"/><circle cx="246" cy="137.5" r="2.2"/><circle cx="261" cy="136.4" r="2.2"/><circle cx="276" cy="135" r="2.2"/><circle cx="291" cy="133.3" r="2.2"/><circle cx="306" cy="131.2" r="2.2"/></g>
@@ -188,19 +210,23 @@
                 <circle cx="311" cy="118.4" r="7" class="gk-b"/>
                 <circle cx="322" cy="116.7" r="7" class="gk-a"/>
             </g>
-            <g class="bosses"><circle cx="80" cy="117" r="1.8"/><circle cx="91" cy="118.8" r="1.8"/><circle cx="102" cy="120.3" r="1.8"/><circle cx="113" cy="121.7" r="1.8"/><circle cx="124" cy="123" r="1.8"/><circle cx="135" cy="124.1" r="1.8"/><circle cx="146" cy="125" r="1.8"/><circle cx="157" cy="125.7" r="1.8"/><circle cx="168" cy="126.3" r="1.8"/><circle cx="179" cy="126.7" r="1.8"/><circle cx="190" cy="126.9" r="1.8"/><circle cx="201" cy="127" r="1.8"/><circle cx="212" cy="126.9" r="1.8"/><circle cx="223" cy="126.6" r="1.8"/><circle cx="234" cy="126.2" r="1.8"/><circle cx="245" cy="125.6" r="1.8"/><circle cx="256" cy="124.8" r="1.8"/><circle cx="267" cy="123.9" r="1.8"/><circle cx="278" cy="122.8" r="1.8"/><circle cx="289" cy="121.5" r="1.8"/><circle cx="300" cy="120.1" r="1.8"/><circle cx="311" cy="118.4" r="1.8"/><circle cx="322" cy="116.7" r="1.8"/></g>
-            <path class="steer" d="M84 118 L64.2 184"/>
+            <g class="bosses"><circle cx="80" cy="117" r="1.8"/><circle cx="91" cy="118.8" r="1.8"/><circle cx="102" cy="120.3" r="1.8"/><circle cx="113" cy="121.7" r="1.8"/><circle cx="124" cy="123" r="1.8"/><circle cx="135" cy="124.1" r="1.8"/><circle cx="146" cy="125" r="1.8"/><circle cx="157" cy="125.7" r="1.8"/><circle cx="168" cy="126.3" r="1.8"/><circle cx="179" cy="126.7" r="1.8"/><circle cx="190" cy="126.9" r="1.8"/><circle cx="201" cy="127" r="1.8"/><circle cx="212" cy="126.9" r="1.8"/><circle cx="223" cy="126.6" r="1.8"/><circle cx="234" cy="126.2" r="1.8"/><circle cx="245" cy="125.6" r="1.8"/><circle cx="256" cy="124.8" r="1.8"/><circle cx="267" cy="123.9" r="1.8"/><circle cx="278" cy="122.8" r="1.8"/><circle cx="289" cy="121.5" r="1.8"/><circle cx="300" cy="120.1" r="1.8"/><circle cx="311" cy="118.4" r="1.8"/><circle cx="322" cy="116.7" r="1.8"/><circle class="glint" cx="79.3" cy="116.3" r="0.7"/><circle class="glint" cx="90.3" cy="118.1" r="0.7"/><circle class="glint" cx="101.3" cy="119.6" r="0.7"/><circle class="glint" cx="112.3" cy="121" r="0.7"/><circle class="glint" cx="123.3" cy="122.3" r="0.7"/><circle class="glint" cx="134.3" cy="123.4" r="0.7"/><circle class="glint" cx="145.3" cy="124.3" r="0.7"/><circle class="glint" cx="156.3" cy="125" r="0.7"/><circle class="glint" cx="167.3" cy="125.6" r="0.7"/><circle class="glint" cx="178.3" cy="126" r="0.7"/><circle class="glint" cx="189.3" cy="126.2" r="0.7"/><circle class="glint" cx="200.3" cy="126.3" r="0.7"/><circle class="glint" cx="211.3" cy="126.2" r="0.7"/><circle class="glint" cx="222.3" cy="125.9" r="0.7"/><circle class="glint" cx="233.3" cy="125.5" r="0.7"/><circle class="glint" cx="244.3" cy="124.9" r="0.7"/><circle class="glint" cx="255.3" cy="124.1" r="0.7"/><circle class="glint" cx="266.3" cy="123.2" r="0.7"/><circle class="glint" cx="277.3" cy="122.1" r="0.7"/><circle class="glint" cx="288.3" cy="120.8" r="0.7"/><circle class="glint" cx="299.3" cy="119.4" r="0.7"/><circle class="glint" cx="310.3" cy="117.7" r="0.7"/><circle class="glint" cx="321.3" cy="116" r="0.7"/></g>
+            <path class="tiller" d="M84 118 l9 -2"/><path class="steer" d="M84 118 L64.2 184"/>
             <path class="steer-blade" d="M71.2 164 C65.2 166 59.2 178 60.2 190 L67.2 192 C71.2 182 73.2 174 75.2 166 Z"/>
         </g>
         <g class="ship ship-oseberg">
             <!-- The Oseberg ship (c. 820): low and slim, no shields, 15 pairs of oars. Stem and stern rise in tall curves that roll into spirals, the stem ending in a snake's head; carvings run along the top strakes fore and aft. -->
             <path class="rope" d="M190 36 L344 62 M190 36 L58 64"/>
             <path class="mast" d="M188 34 h4 v104 h-4 Z"/>
+            <path class="rope shroud" d="M190 38 L160 136.7 M190 38 L172 137.4 M190 38 L208 137.9 M190 38 L220 137.7"/>
             <g class="billow" clip-path="url(#sail-oseberg)">
                 <rect class="sail-rust" x="126" y="44" width="130" height="80"/>
                 <path class="seam light" d="M161 46 V120 M176 46 V120 M191 46 V120 M206 46 V120 M221 46 V120"/>
+                <path class="sail-edge" d="M146 46 L236 46 Q243.2 79 234 112 Q191 120 148 112 Q138.8 79 146 46 Z"/>
             </g>
             <path class="yard" d="M140 45 L242 45"/>
+            <path class="vane-pole" d="M190 24 v10"/>
+            <path class="vane" d="M190 24 h9 q3 0 3 3 v1 l-3 2 l-2 -2 l-2 2 l-2 -2 l-3 2 Z"/>
             <g transform="translate(117 139.8) scale(1.1)"><g class="rower helm" transform="rotate(-3)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
             <g transform="translate(139 142.3) scale(1.1)"><g class="rower fair" transform="rotate(-3)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
             <g transform="translate(161 144) scale(1.1)"><g class="rower dark alt" transform="rotate(-3)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
@@ -212,6 +238,10 @@
             <path class="hull" d="M78 126 Q200 150 322 126 C318.1 148.8 295 161 264 164 L136 164 C105 161 81.9 148.8 78 126 Z"/>
             <path class="strake" d="M81.9 134.7 Q200 153.5 318.1 134.7 M89.7 144.6 Q200 157.4 310.3 144.6 M103.1 153.4 Q200 160.8 296.9 153.4"/>
             <path class="rail" d="M78 126 Q200 150 322 126"/>
+            <path class="topstrake" d="M78 126 Q200 150 322 126 L318.1 134.7 Q200 153.5 81.9 134.7 Z"/>
+            <path class="rivets" d="M90.7 138.3h.01M99.4 139.5h.01M108.1 140.6h.01M116.9 141.7h.01M125.6 142.6h.01M134.4 143.4h.01M143.1 144.1h.01M151.9 144.7h.01M160.6 145.3h.01M169.4 145.7h.01M178.1 146h.01M186.9 146.2h.01M195.6 146.3h.01M204.4 146.3h.01M213.1 146.2h.01M221.9 146h.01M230.6 145.7h.01M239.4 145.3h.01M248.1 144.7h.01M256.9 144.1h.01M265.6 143.4h.01M274.4 142.6h.01M283.1 141.7h.01M291.9 140.6h.01M300.6 139.5h.01M309.3 138.3h.01M97.9 147.7h.01M106.1 148.6h.01M114.2 149.3h.01M122.4 150h.01M130.6 150.7h.01M138.7 151.2h.01M146.9 151.7h.01M155.1 152.1h.01M163.2 152.5h.01M171.4 152.8h.01M179.6 153h.01M187.7 153.1h.01M195.9 153.2h.01M204.1 153.2h.01M212.3 153.1h.01M220.4 153h.01M228.6 152.8h.01M236.8 152.5h.01M244.9 152.1h.01M253.1 151.7h.01M261.3 151.2h.01M269.4 150.7h.01M277.6 150h.01M285.8 149.3h.01M293.9 148.6h.01M302.1 147.7h.01M110.3 156.1h.01M117.5 156.6h.01M124.7 157h.01M131.8 157.4h.01M139 157.8h.01M146.2 158.1h.01M153.4 158.4h.01M160.5 158.7h.01M167.7 158.9h.01M174.9 159h.01M182.1 159.2h.01M189.2 159.2h.01M196.4 159.3h.01M203.6 159.3h.01M210.8 159.2h.01M217.9 159.2h.01M225.1 159h.01M232.3 158.9h.01M239.5 158.7h.01M246.6 158.4h.01M253.8 158.1h.01M261 157.8h.01M268.2 157.4h.01M275.3 157h.01M282.5 156.6h.01M289.7 156.1h.01"/>
+            <path class="keel" d="M322 126 C318.1 148.8 295 161 264 164 L136 164 C105 161 81.9 148.8 78 126"/>
+            <path class="foam" d="M297 151.1 q7.7 -4.8 15.5 -1.9 M304.7 153.1 q6.8 -3.9 13.6 -1 M89.6 153.1 q-5.8 -2.9 -13.6 -1"/>
             <path class="prow" d="M314 132 C336 126 350 100 352 70 C354 46 340 34 328 40 C318 46 322 58 332 56 C338 54 338 48 334 47"/>
             <path class="snake" d="M331 44 C334 40 342 42 341 48 C340 52 334 52 330 50 Z"/>
             <circle class="eye" cx="337" cy="46" r="1"/>
@@ -225,42 +255,56 @@
             <g transform="translate(238 142.8)"><g class="oar" transform="rotate(4)"><path class="loom" d="M0 -4 L0 46"/><path class="blade" d="M-2.6 33 Q-3.6 44 0 51 Q3.6 44 2.6 33 Z"/></g></g>
             <g transform="translate(260 141.1)"><g class="oar" transform="rotate(4)"><path class="loom" d="M0 -4 L0 46"/><path class="blade" d="M-2.6 33 Q-3.6 44 0 51 Q3.6 44 2.6 33 Z"/></g></g>
             <g transform="translate(282 138.6)"><g class="oar" transform="rotate(4)"><path class="loom" d="M0 -4 L0 46"/><path class="blade" d="M-2.6 33 Q-3.6 44 0 51 Q3.6 44 2.6 33 Z"/></g></g>
-            <path class="steer" d="M92 124 L72.8 188"/>
+            <path class="tiller" d="M92 124 l9 -2"/><path class="steer" d="M92 124 L72.8 188"/>
             <path class="steer-blade" d="M79.8 168 C73.8 170 67.8 182 68.8 194 L75.8 196 C79.8 186 81.8 178 83.8 170 Z"/>
         </g>
         <g class="ship ship-knarr sailing">
             <!-- A knarr, the trading ship (like Skuldelev 1, c. 1030): short, broad and deep, sailed by a small crew with cargo in the open hold amidships. -->
             <path class="rope" d="M207 16 L306 72 M207 16 L108 76 M148 100 L132 110.7 M266 100 L282 110"/>
             <path class="mast" d="M205 14 h4 v124 h-4 Z"/>
+            <path class="rope shroud" d="M207 18 L177 116.1 M207 18 L189 116.7 M207 18 L225 116.5 M207 18 L237 115.8"/>
             <g class="billow" clip-path="url(#sail-knarr)">
                 <rect class="sail-a" x="126" y="24" width="162" height="90"/>
                 <rect class="sail-b" x="126" y="40" width="162" height="14"/>
                 <rect class="sail-b" x="126" y="68" width="162" height="14"/>
                 <rect class="sail-b" x="126" y="96" width="162" height="14"/>
+                <path class="sail-edge" d="M146 26 L268 26 Q277.8 64 266 102 Q207 110 148 102 Q136.2 64 146 26 Z"/>
             </g>
             <path class="yard" d="M140 25 L274 25"/>
-            <g class="cargo"><rect class="barrel" x="160" y="103.4" width="16" height="18" rx="3"/><path class="hoop" d="M160 108.4 h16 M160 116.4 h16"/><rect class="bale" x="178" y="108.7" width="22" height="14" rx="3"/><rect class="barrel" x="236" y="103.2" width="16" height="18" rx="3"/><path class="hoop" d="M236 108.2 h16 M236 116.2 h16"/><rect class="bale" x="252" y="106.5" width="14" height="13" rx="3"/></g>
+            <path class="vane-pole" d="M207 4 v10"/>
+            <path class="vane" d="M207 4 h9 q3 0 3 3 v1 l-3 2 l-2 -2 l-2 2 l-2 -2 l-3 2 Z"/>
+            <g class="cargo"><rect class="barrel" x="160" y="103.4" width="16" height="18" rx="3"/><path class="hoop" d="M160 108.4 h16 M160 116.4 h16"/><rect class="bale" x="178" y="108.7" width="22" height="14" rx="3"/><rect class="barrel" x="236" y="103.2" width="16" height="18" rx="3"/><path class="hoop" d="M236 108.2 h16 M236 116.2 h16"/><rect class="bale" x="252" y="106.5" width="14" height="13" rx="3"/><path class="lashing" d="M185.3 108.7 v14 M192.5 108.7 v14 M178 115.7 h22 M256.6 106.5 v13 M261.2 106.5 v13 M252 113 h14"/></g>
+            <g class="coil"><ellipse cx="270" cy="105" rx="6" ry="2.4"/><ellipse cx="270" cy="103.5" rx="4.5" ry="1.8"/></g>
             <g class="sheep" transform="translate(212 112.9) scale(1.5)"><path class="wool" d="M-7 0 c-4 0 -4 -6 0 -6 c0 -4 6 -5 7 -2 c2 -3 7 -2 7 2 c4 0 4 6 0 6 Z"/><path class="sheep-head" d="M6 -7 c2 -2 6 -1 6 2 c0 3 -2 5 -4 5 c-2 0 -3 -3 -2 -7 Z"/><path class="sheep-head" d="M7 -6 l-3 -1.5 M11 -6 l3 -1"/><circle class="sheep-eye" cx="9.5" cy="-4" r="0.6"/></g>
             <g transform="translate(290 114.4) scale(-1.2 1.2)"><g class="rower fair alt still" transform="rotate(-6)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
             <g class="viking" transform="translate(136 115.3) scale(0.8) translate(-245 -134)"><path class="arm" d="M255 108 L270 92"/><circle class="skin" cx="271" cy="90" r="3.5"/><path class="arm" d="M236 109 L229 124"/><path class="tunic" d="M232 134 L234 106 Q245 98 256 106 L258 134 Z"/><path class="belt" d="M233 120 H257"/><circle class="skin" cx="245" cy="89" r="9"/><path class="helmet" d="M235 87 A10 10 0 0 1 255 87 Z"/><path class="helmet" d="M244 86 h2 v8 h-2 Z"/><circle class="eye" cx="241.5" cy="90" r="1.1"/><circle class="eye" cx="248.5" cy="90" r="1.1"/><path class="beard" d="M235 91 Q236 104 241 112 L245 120 L249 112 Q254 104 255 91 Q251 97 245 96 Q239 97 235 91 Z"/><path class="mustache" d="M239 96 Q245 92 251 96"/></g>
             <path class="hull" d="M118 108 Q205 126 292 108 C289.2 145.2 274.1 167 252 170 L158 170 C135.9 167 120.8 145.2 118 108 Z"/>
             <path class="strake" d="M120.8 122.3 Q205 136.6 289.2 122.3 M126.4 138.4 Q205 148.6 283.6 138.4 M135.9 152.6 Q205 159.2 274.1 152.6"/>
             <path class="rail" d="M118 108 Q205 126 292 108"/>
+            <path class="topstrake" d="M118 108 Q205 126 292 108 L289.2 122.3 Q205 136.6 120.8 122.3 Z"/>
+            <path class="rivets" d="M129.6 125.9h.01M138.5 127.2h.01M147.4 128.3h.01M156.2 129.2h.01M165.1 130h.01M174 130.7h.01M182.8 131.1h.01M191.7 131.5h.01M200.6 131.6h.01M209.4 131.6h.01M218.3 131.5h.01M227.2 131.1h.01M236 130.7h.01M244.9 130h.01M253.8 129.2h.01M262.6 128.3h.01M271.5 127.2h.01M280.4 125.9h.01M134.6 141.6h.01M142.9 142.5h.01M151.2 143.3h.01M159.5 144h.01M167.7 144.5h.01M176 145h.01M184.3 145.3h.01M192.6 145.6h.01M200.9 145.7h.01M209.1 145.7h.01M217.4 145.6h.01M225.7 145.3h.01M234 145h.01M242.3 144.5h.01M250.5 144h.01M258.8 143.3h.01M267.1 142.5h.01M275.4 141.6h.01M143.2 155.5h.01M150.5 156.1h.01M157.7 156.6h.01M165 157h.01M172.3 157.4h.01M179.6 157.7h.01M186.8 157.9h.01M194.1 158h.01M201.4 158.1h.01M208.6 158.1h.01M215.9 158h.01M223.2 157.9h.01M230.4 157.7h.01M237.7 157.4h.01M245 157h.01M252.3 156.6h.01M259.5 156.1h.01M266.8 155.5h.01"/>
+            <path class="keel" d="M292 108 C289.2 145.2 274.1 167 252 170 L158 170 C135.9 167 120.8 145.2 118 108"/>
+            <path class="foam" d="M273.6 150.9 q5.5 -3.5 11 -1.4 M279.1 152.9 q4.8 -2.8 9.7 -0.7 M126.3 152.9 q-4.1 -2.1 -9.7 -0.7"/>
             <path class="prow" d="M284 114 C298 108 306 92 304 72 C304 66 308 64 311 66"/>
             <path class="prow" d="M126 114 C112 108 104 94 106 76 C106 70 102 68 99 70"/>
-            <path class="steer" d="M126 112 L105 182"/>
+            <path class="tiller" d="M126 112 l9 -2"/><path class="steer" d="M126 112 L105 182"/>
             <path class="steer-blade" d="M112 162 C106 164 100 176 101 188 L108 190 C112 180 114 172 116 164 Z"/>
         </g>
         <g class="ship ship-faering">
             <g transform="translate(0 -9)">
             <!-- A færing, a small four-oared boat like the ones buried with the Gokstad ship. The oars rest on thole pins on the rail. -->
             <g transform="translate(203 155) scale(1.25)"><g class="rower fair" transform="rotate(-3)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
-            <g transform="translate(170 151) scale(-1.0 1.0)"><g class="rower dark alt still" transform="rotate(0)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
+            <g transform="translate(170 151) scale(1)"><g class="rower dark alt still" transform="rotate(0)"><path class="r-arm" d="M-2 -13 L-10 -4"/><path class="r-tunic" d="M-6 2 L-5 -14 Q0 -19 5 -14 L6 2 Z"/><path class="r-hair" d="M3 -26 Q8 -21 6.5 -15 L3.5 -18 Z"/><circle class="skin" cx="0" cy="-22" r="5.5"/><circle class="skin" cx="-5.3" cy="-21.5" r="1.4"/><path class="r-beard" d="M-5.6 -20 Q-6 -14 -1 -12.5 Q2.5 -13.5 3.5 -18.5 Q0.5 -17 -2 -19.5 Z"/><circle class="eye" cx="-2.6" cy="-23" r="0.8"/><path class="r-top" d="M-6 -23 A6 6 0 0 1 6 -23 Z"/></g></g>
             <path class="hull" d="M150 138 Q201 154 252 138 C250.4 154.8 235 163 222 166 L180 166 C167 163 151.6 154.8 150 138 Z"/>
             <path class="strake" d="M151.6 144.4 Q201 156.9 250.4 144.4 M154.9 151.7 Q201 160.3 247.1 151.7 M160.5 158.2 Q201 163.2 241.5 158.2"/>
             <path class="rail" d="M150 138 Q201 154 252 138"/>
+            <path class="topstrake" d="M150 138 Q201 154 252 138 L250.4 144.4 Q201 156.9 151.6 144.4 Z"/>
+            <path class="rivets" d="M160.6 148.7h.01M169.6 150.4h.01M178.6 151.6h.01M187.5 152.4h.01M196.5 152.8h.01M205.5 152.8h.01M214.5 152.4h.01M223.4 151.6h.01M232.4 150.4h.01M241.4 148.7h.01M163.3 155.3h.01M171.7 156.5h.01M180 157.3h.01M188.4 157.9h.01M196.8 158.2h.01M205.2 158.2h.01M213.6 157.9h.01M222 157.3h.01M230.3 156.5h.01M238.7 155.3h.01M167.9 161.2h.01M175.2 161.9h.01M182.6 162.4h.01M190 162.7h.01M197.3 162.9h.01M204.7 162.9h.01M212 162.7h.01M219.4 162.4h.01M226.8 161.9h.01M234.1 161.2h.01"/>
+            <path class="keel" d="M252 138 C250.4 154.8 235 163 222 166 L180 166 C167 163 151.6 154.8 150 138"/>
+            <path class="foam" d="M233.3 160 q4.4 -2.8 8.8 -1.1 M237.7 162 q3.9 -2.2 7.7 -0.6 M156.6 162 q-3.3 -1.7 -7.7 -0.6"/>
             <path class="prow" d="M246 142 C256 138 262 128 262 116"/>
             <path class="prow" d="M156 142 C146 138 140 128 140 116"/>
+            <path class="fishing-rod" d="M162 146 L130 112"/><path class="fishing-line" d="M130 112 Q124 132 122 166"/>
             <g class="gull-sitting"><path class="gull-tail" d="M252 110 l-5 -2 l2 4 Z"/><ellipse class="gull-body" cx="259" cy="111" rx="8" ry="4.2"/><circle class="gull-body" cx="266" cy="105.5" r="3.4"/><path class="gull-beak" d="M269 105 l4.5 1 l-4.5 1.4 Z"/><path class="gull-wing" d="M252 109.5 q7 -5 13 0 q-6 3.5 -13 0 Z"/><circle class="eye" cx="267" cy="104.8" r="0.7"/></g>
             <path class="thole" d="M210 141.8 v5"/>
             <g transform="translate(210 145.8)"><g class="oar" transform="rotate(4)"><path class="loom" d="M0 -4 L0 40"/><path class="blade" d="M-2.6 27 Q-3.6 38 0 45 Q3.6 38 2.6 27 Z"/></g></g>
