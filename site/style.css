@@ -112,6 +112,10 @@
     --beard: #c0602a;
     --steel: #8d8f91;
     --tunic: #2f5d62;
+    --tunic-b: #8c3b24;
+    --hair-fair: #d8a743;
+    --hair-dark: #4a2e17;
+    --oar: #b98a52;
     color-scheme: light;
 }
 
@@ -439,7 +443,6 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
 .scene .gull { fill: none; stroke: var(--wood-dark); stroke-width: 1.5; }
 .scene .wave-back { fill: var(--sea-back); }
 .scene .wave-front { fill: var(--sea-front); }
-.scene .oars path { stroke: var(--wood); stroke-width: 3; }
 .scene .mast { fill: var(--wood-dark); }
 .scene .yard { stroke: var(--wood-dark); stroke-width: 4; }
 .scene .rope { stroke: var(--wood-dark); stroke-width: 0.8; fill: none; opacity: 0.6; }
@@ -455,15 +458,34 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
 .scene .mustache { fill: none; stroke: var(--beard); stroke-width: 3; }
 .scene .hull { fill: var(--wood); }
 .scene .strake { fill: none; stroke: var(--wood-dark); stroke-width: 2; }
+.scene .rail { fill: none; stroke: var(--wood-dark); stroke-width: 3; }
 .scene .prow { fill: none; stroke: var(--wood); stroke-width: 7; }
+.scene .dragon { fill: var(--wood); }
+.scene .ports circle { fill: var(--wood-dark); }
+.scene .loom { stroke: var(--oar); stroke-width: 2.6; }
+.scene .blade { fill: var(--oar); }
+.scene .steer { stroke: var(--oar); stroke-width: 3; }
+.scene .steer-blade { fill: var(--oar); }
+/* Rowers share one drawing; each look sets its own colours. */
+.scene .rower { --r-tunic: var(--tunic); --r-top: var(--steel); --r-hair: var(--beard); --r-beard: var(--beard); }
+.scene .rower.alt { --r-tunic: var(--tunic-b); }
+.scene .rower.fair { --r-top: var(--hair-fair); --r-hair: var(--hair-fair); --r-beard: var(--hair-fair); }
+.scene .rower.dark { --r-top: var(--hair-dark); --r-hair: var(--hair-dark); --r-beard: var(--hair-dark); }
+.scene .r-tunic { fill: var(--r-tunic); }
+.scene .r-arm { stroke: var(--r-tunic); stroke-width: 3.5; }
+.scene .r-top { fill: var(--r-top); }
+.scene .r-hair { fill: var(--r-hair); }
+.scene .r-beard { fill: var(--r-beard); }
 .scene .shields circle { fill: var(--shield-a); stroke: var(--wood-dark); stroke-width: 1.5; }
 .scene .shields circle.alt { fill: var(--shield-b); }
 .scene .bosses circle { fill: var(--boss); }
 
-/* Gentle rocking; skipped for people who prefer less motion. The boat bobs
-   and sways on different periods so the motion never visibly repeats. The
-   waves repeat every 80 units (a crest and a trough), so sliding exactly that
-   far loops seamlessly. */
+/* Gentle rocking and rowing; skipped for people who prefer less motion (they
+   get the mid-stroke pose from the transform attributes). The boat bobs and
+   sways on different periods so the motion never visibly repeats. The waves
+   repeat every 80 units (a crest and a trough), so sliding exactly that far
+   loops seamlessly. Oars and rowers rotate about their own origin (the oar
+   port, the rower's hip) and keep one stroke together. */
 @media (prefers-reduced-motion: no-preference) {
     .scene .ship {
         transform-box: fill-box;
@@ -472,6 +494,24 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
     }
     .scene .wave-back { animation: drift 16s linear infinite; }
     .scene .wave-front { animation: drift 11s linear infinite reverse; }
+    .scene .oar { animation: row-oar 2.6s ease-in-out infinite; }
+    .scene .rower { animation: row-lean 2.6s ease-in-out infinite; }
+}
+/* The boat goes right, so the drive sweeps the blades left through the water
+   while the rowers lean back towards the bow. On the way back the blades are
+   lifted clear (foreshortened, as the oar tips up towards us). */
+@keyframes row-oar {
+    0% { transform: rotate(-24deg); }
+    45% { transform: rotate(24deg); }
+    55% { transform: rotate(24deg) scale(1, 0.7); }
+    90% { transform: rotate(-24deg) scale(1, 0.7); }
+    100% { transform: rotate(-24deg); }
+}
+@keyframes row-lean {
+    0% { transform: rotate(-16deg); }
+    45% { transform: rotate(12deg); }
+    55% { transform: rotate(12deg); }
+    100% { transform: rotate(-16deg); }
 }
 @keyframes bob {
     0%, 100% { translate: 0 0; }

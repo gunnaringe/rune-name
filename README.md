@@ -23,6 +23,9 @@ Plain HTML/CSS/JS in `site/`, no build step. Serve it locally with
   can be copied and shared; such links open with the name filled in.
 - `i18n.js` — all UI strings, wired via `data-i18n` attributes.
 - `theme.js` — loaded in `<head>` so the theme applies before first paint.
+- The longship in the Norse theme is inline SVG in `index.html`, styled and
+  animated in `style.css` (rowers and oars share one 2.6 s stroke; with
+  reduced motion the `transform` attributes give a still mid-stroke pose).
 - `sw.js` — network-first offline support. Must stay at `/sw.js`.
 - `fonts/` — self-hosted Junicode (subset to Latin + Runic) and VT323, both SIL OFL.
 
