@@ -112,20 +112,18 @@
             <path class="tongue" d="M362 72 l7 2 m0 0 l2 -2 m-2 2 l2 2"/>
             <circle class="eye" cx="354" cy="66.5" r="1.3"/>
             <path class="prow" d="M82 126 C66 120 57 106 60 92 C62 82 74 80 74 89 C74 95 66 95 67 89"/>
-            <g class="shields">
-                <circle cx="112" cy="122.1" r="9"/>
-                <circle cx="138" cy="125.1" r="9" class="alt"/>
-                <circle cx="164" cy="127" r="9"/>
-                <circle cx="190" cy="127.9" r="9" class="alt"/>
-                <circle cx="216" cy="127.8" r="9"/>
-                <circle cx="242" cy="126.7" r="9" class="alt"/>
-                <circle cx="268" cy="124.5" r="9"/>
-                <circle cx="294" cy="121.3" r="9" class="alt"/>
+            <!-- Shields hang on the rail while the crew rests and come down
+                 for rowing (the oars run out right under them). --i staggers them. -->
+            <g class="shields hang">
+                <g class="shield" style="--i: 0"><circle cx="112" cy="122.1" r="9"/><path class="paint-quarter" d="M112 122.1 V113.9 A8.2 8.2 0 0 1 120.2 122.1 Z M112 122.1 V130.3 A8.2 8.2 0 0 1 103.8 122.1 Z"/><circle class="boss" cx="112" cy="122.1" r="2.2"/><circle class="glint" cx="111.3" cy="121.4" r="0.7"/></g>
+                <g class="shield" style="--i: 1"><circle cx="138" cy="125.1" r="9" class="alt"/><path class="paint-half" d="M138 116.9 A8.2 8.2 0 0 1 138 133.3 Z"/><circle class="boss" cx="138" cy="125.1" r="2.2"/><circle class="glint" cx="137.3" cy="124.4" r="0.7"/></g>
+                <g class="shield" style="--i: 2"><circle cx="164" cy="127" r="9"/><path class="paint-quarter" d="M164 127 V118.8 A8.2 8.2 0 0 1 172.2 127 Z M164 127 V135.2 A8.2 8.2 0 0 1 155.8 127 Z"/><circle class="boss" cx="164" cy="127" r="2.2"/><circle class="glint" cx="163.3" cy="126.3" r="0.7"/></g>
+                <g class="shield" style="--i: 3"><circle cx="190" cy="127.9" r="9" class="alt"/><path class="paint-half" d="M190 119.7 A8.2 8.2 0 0 1 190 136.1 Z"/><circle class="boss" cx="190" cy="127.9" r="2.2"/><circle class="glint" cx="189.3" cy="127.2" r="0.7"/></g>
+                <g class="shield" style="--i: 4"><circle cx="216" cy="127.8" r="9"/><path class="paint-quarter" d="M216 127.8 V119.6 A8.2 8.2 0 0 1 224.2 127.8 Z M216 127.8 V136 A8.2 8.2 0 0 1 207.8 127.8 Z"/><circle class="boss" cx="216" cy="127.8" r="2.2"/><circle class="glint" cx="215.3" cy="127.1" r="0.7"/></g>
+                <g class="shield" style="--i: 5"><circle cx="242" cy="126.7" r="9" class="alt"/><path class="paint-half" d="M242 118.5 A8.2 8.2 0 0 1 242 134.9 Z"/><circle class="boss" cx="242" cy="126.7" r="2.2"/><circle class="glint" cx="241.3" cy="126" r="0.7"/></g>
+                <g class="shield" style="--i: 6"><circle cx="268" cy="124.5" r="9"/><path class="paint-quarter" d="M268 124.5 V116.3 A8.2 8.2 0 0 1 276.2 124.5 Z M268 124.5 V132.7 A8.2 8.2 0 0 1 259.8 124.5 Z"/><circle class="boss" cx="268" cy="124.5" r="2.2"/><circle class="glint" cx="267.3" cy="123.8" r="0.7"/></g>
+                <g class="shield" style="--i: 7"><circle cx="294" cy="121.3" r="9" class="alt"/><path class="paint-half" d="M294 113.1 A8.2 8.2 0 0 1 294 129.5 Z"/><circle class="boss" cx="294" cy="121.3" r="2.2"/><circle class="glint" cx="293.3" cy="120.6" r="0.7"/></g>
             </g>
-            <g class="paint"><path class="paint-quarter" d="M112 122.1 V113.9 A8.2 8.2 0 0 1 120.2 122.1 Z M112 122.1 V130.3 A8.2 8.2 0 0 1 103.8 122.1 Z"/><path class="paint-half" d="M138 116.9 A8.2 8.2 0 0 1 138 133.3 Z"/><path class="paint-quarter" d="M164 127 V118.8 A8.2 8.2 0 0 1 172.2 127 Z M164 127 V135.2 A8.2 8.2 0 0 1 155.8 127 Z"/><path class="paint-half" d="M190 119.7 A8.2 8.2 0 0 1 190 136.1 Z"/><path class="paint-quarter" d="M216 127.8 V119.6 A8.2 8.2 0 0 1 224.2 127.8 Z M216 127.8 V136 A8.2 8.2 0 0 1 207.8 127.8 Z"/><path class="paint-half" d="M242 118.5 A8.2 8.2 0 0 1 242 134.9 Z"/><path class="paint-quarter" d="M268 124.5 V116.3 A8.2 8.2 0 0 1 276.2 124.5 Z M268 124.5 V132.7 A8.2 8.2 0 0 1 259.8 124.5 Z"/><path class="paint-half" d="M294 113.1 A8.2 8.2 0 0 1 294 129.5 Z"/></g>
-            <g class="bosses">
-                <circle cx="112" cy="122.1" r="2.2"/><circle cx="138" cy="125.1" r="2.2"/><circle cx="164" cy="127" r="2.2"/><circle cx="190" cy="127.9" r="2.2"/><circle cx="216" cy="127.8" r="2.2"/><circle cx="242" cy="126.7" r="2.2"/><circle cx="268" cy="124.5" r="2.2"/><circle cx="294" cy="121.3" r="2.2"/>
-            <circle class="glint" cx="111.3" cy="121.4" r="0.7"/><circle class="glint" cx="137.3" cy="124.4" r="0.7"/><circle class="glint" cx="163.3" cy="126.3" r="0.7"/><circle class="glint" cx="189.3" cy="127.2" r="0.7"/><circle class="glint" cx="215.3" cy="127.1" r="0.7"/><circle class="glint" cx="241.3" cy="126" r="0.7"/><circle class="glint" cx="267.3" cy="123.8" r="0.7"/><circle class="glint" cx="293.3" cy="120.6" r="0.7"/></g>
             <!-- Oars pivot in their ports (0,0), cut in the top strake just under the
                  rail and the shields, as on the Gokstad and Oseberg ships. They and
                  the rowers share one stroke. -->
