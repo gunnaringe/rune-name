@@ -1,5 +1,4 @@
 const inputElement = document.getElementById('input-text');
-const notice = document.getElementById('doubles-notice');
 const outputs = {
     'long-branch': LongBranch,
     'short-twig': ShortTwig,
@@ -16,9 +15,33 @@ function writeDoublesOnce() {
     return localStorage.getItem('doubles') === 'once';
 }
 
+// Setting `th`: "thorn" (default) writes th as ᚦ, as it is written (right
+// for Thor-names and English names); "t" writes it as ᛏ, as it is said in
+// Norwegian names like Thea, Mathias and Thomas.
+function thAsT() {
+    return localStorage.getItem('th') === 't';
+}
+
+// Hints under the input, each pointing to a setting. Dismissed for good.
+const notices = {
+    doubles: { element: document.getElementById('doubles-notice'), key: 'doublesNoticeDismissed' },
+    th: { element: document.getElementById('th-notice'), key: 'thNoticeDismissed' },
+};
+function showNotice(id, show) {
+    const { element, key } = notices[id];
+    element.hidden = !show || localStorage.getItem(key) === '1';
+}
+for (const { element, key } of Object.values(notices)) {
+    element.querySelector('.icon-btn').addEventListener('click', () => {
+        localStorage.setItem(key, '1');
+        element.hidden = true;
+        inputElement.focus();
+    });
+}
+
 function update() {
     const name = inputElement.value.trim();
-    const inputText = runeInput(name || 'Futhark');
+    const inputText = runeInput(name || 'Futhark', { thAsT: thAsT() });
 
     let hasDoubles = false;
     for (const [id, alphabet] of Object.entries(outputs)) {
@@ -28,14 +51,11 @@ function update() {
         document.getElementById(id).textContent = runes;
     }
 
-    notice.hidden = !hasDoubles || writeDoublesOnce() || localStorage.getItem('doublesNoticeDismissed') === '1';
+    showNotice('doubles', hasDoubles && !writeDoublesOnce());
+    // Only in Norwegian: there "th" is always said as t, elsewhere it rarely is.
+    const norwegian = ['nb', 'nn'].includes(currentLang());
+    showNotice('th', norwegian && !thAsT() && /th/i.test(name));
 }
-
-document.getElementById('doubles-dismiss').addEventListener('click', () => {
-    localStorage.setItem('doublesNoticeDismissed', '1');
-    notice.hidden = true;
-    inputElement.focus();
-});
 
 // Shares just the name in runes: the system share sheet where there is one
 // (phones, mostly), otherwise the clipboard.
