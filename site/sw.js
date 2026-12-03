@@ -14,10 +14,10 @@
 //
 // Bump CACHE only when changing what's precached or how.
 
-const CACHE = 'rune-name-v2';
+const CACHE = 'rune-name-v3';
 const PRECACHE = [
     '/', '/settings.html', '/style.css', '/theme.js', '/i18n.js', '/app.js', '/settings.js',
-    '/long-branch.js', '/short-twig.js', '/elder-futhark.js',
+    '/long-branch.js', '/short-twig.js', '/elder-futhark.js', '/letters.js',
     '/site.webmanifest', '/favicon-32x32.png', '/apple-touch-icon.png', '/android-chrome-192x192.png',
     '/fonts/junicode-runic.woff2', '/fonts/vt323-latin.woff2', '/fonts/vt323-latin-ext.woff2',
 ];

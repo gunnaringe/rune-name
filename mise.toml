@@ -1,0 +1,5 @@
+# Dev tools only (the site itself has no build): `mise install`, then
+# `prek install` for the commit hooks. CI uses the same versions.
+[tools]
+node = "24"
+prek = "0.5.11"

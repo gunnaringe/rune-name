@@ -6,10 +6,6 @@ const outputs = {
     'elder-futhark': ElderFuthark,
 };
 
-// Letters the rune tables don't have, as the nearest ones they do: þ and ð
-// were both written with ᚦ (via "th"), accented vowels as the plain vowel.
-const EXTRA_LETTERS = { þ: 'th', ð: 'th', á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ý: 'y', ö: 'ø', ä: 'æ' };
-
 // The same rune twice in a row. Rune carvers wrote it once, even for two
 // different letters with the same rune (like "ck").
 const DOUBLE_RUNE = /(\p{Script=Runic})\1+/gu;
@@ -22,10 +18,7 @@ function writeDoublesOnce() {
 
 function update() {
     const name = inputElement.value.trim();
-    // Double spaces keep words apart once they're in runes.
-    const inputText = (name || 'Futhark').toLowerCase()
-        .replace(/[þðáéíóúýöä]/g, (c) => EXTRA_LETTERS[c])
-        .replace(/ /g, '  ');
+    const inputText = runeInput(name || 'Futhark');
 
     let hasDoubles = false;
     for (const [id, alphabet] of Object.entries(outputs)) {
