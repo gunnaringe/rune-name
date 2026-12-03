@@ -19,7 +19,9 @@ Plain HTML/CSS/JS in `site/`, no build step. Serve it locally with
   letters those know (accents, þ/ð, word spacing).
 - `settings.html` + `settings.js` — settings, stored in `localStorage`:
   `theme` (`norse` (default)/`normal`/`hacker`), `doubles` (`both`/`once`: write double
-  letters once, like on the rune stones) and `lang` (`auto`/`nb`/`nn`/`is`/`en`).
+  letters once, like on the rune stones), `th` (`thorn` (default): th as ᚦ, as
+  written; `t`: as ᛏ, the way Norwegian names like Thea say it; typed þ/ð
+  are ᚦ either way) and `lang` (`auto`/`nb`/`nn`/`is`/`en`).
 - The name is kept in the URL as `/?n=<name>` while typing, so the address
   can be copied and shared; such links open with the name filled in.
 - `i18n.js` — all UI strings, wired via `data-i18n` attributes.

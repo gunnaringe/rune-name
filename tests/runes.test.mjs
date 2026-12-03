@@ -47,3 +47,16 @@ test('æ, ø and å keep their own runes', () => {
     assert.equal(runeInput('Åse Ærø'), 'åse  ærø');
     assert.equal(runeInput('ä ö ß'), 'æ  ø  ss');
 });
+
+test('th is ᚦ by default, ᛏ with the setting; typed þ and ð are always ᚦ', () => {
+    const t = { thAsT: true };
+    assert.equal(LongBranch.translate(runeInput('Thea')), 'ᚦᛁᛅ');
+    assert.equal(LongBranch.translate(runeInput('Thea', t)), 'ᛏᛁᛅ');
+    assert.equal(ElderFuthark.translate(runeInput('Mathias', t)), 'ᛗᚨᛏᛁᚨᛊ');
+    assert.equal(ShortTwig.translate(runeInput('Thomas', t)), 'ᛐᚭᛙᛆᛌ');
+    for (const options of [{}, t]) {
+        for (const [name, alphabet] of Object.entries(alphabets)) {
+            assert.match(alphabet.translate(runeInput('Þórður', options)), /^ᚦ.*ᚦ/u, `${name}: Þórður`);
+        }
+    }
+});
