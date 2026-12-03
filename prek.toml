@@ -1,0 +1,26 @@
+# Git hooks and CI checks, run by prek (`mise install` provides it):
+#   prek install              run them on every commit
+#   prek run --all-files      check the whole tree (CI does this)
+# The built-in hooks need no network and no Python; the local ones need Node.
+# Replaces the old .pre-commit-config.yaml (same hooks, plus the ones below).
+# The font licences are kept exactly as published.
+exclude = "^site/fonts/OFL-"
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "trailing-whitespace" },
+  { id = "end-of-file-fixer" },
+  { id = "mixed-line-ending" },
+  { id = "check-merge-conflict" },
+  { id = "check-yaml" },
+  { id = "check-json" },
+  { id = "check-added-large-files" },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "js-syntax", name = "JavaScript syntax", language = "system", entry = "node --check", files = "\\.(js|mjs)$" },
+  { id = "rune-tests", name = "rune tests", language = "system", entry = "node --test tests/*.test.mjs", pass_filenames = false, files = "^(site/.*\\.js|tests/)" },
+]

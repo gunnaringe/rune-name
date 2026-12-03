@@ -1,0 +1,14 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Node and prek, at the versions in mise.toml.
+      - uses: jdx/mise-action@v5
+      - name: prek hooks (whitespace, YAML/JSON, JS syntax, rune tests)
+        run: prek run --all-files --show-diff-on-failure
