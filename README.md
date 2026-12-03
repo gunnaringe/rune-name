@@ -30,7 +30,8 @@ Plain HTML/CSS/JS in `site/`, no build step. Serve it locally with
 - The ships in the Norse theme are inline SVG in `index.html`, one
   `<g class="ship ship-<name>">` each, styled and animated in `style.css`.
   `theme.js` puts the chosen one on `<html data-ship>` and CSS shows only that
-  ship and its caption. Rowers and oars share one 2.6 s stroke, ships marked
+  ship and its caption. The "Next ship" button by the caption steps
+  through `SHIPS` (from `theme.js`) and stores the same `ship` setting. Rowers and oars share one 2.6 s stroke, ships marked
   `sailing` heel and fill their sail instead; with reduced motion the
   `transform` attributes give a still pose. A new ship needs its drawing, a
   `.ship-name` caption, an entry in `theme.js`, the CSS show rule, a settings

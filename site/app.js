@@ -111,6 +111,13 @@ inputElement.addEventListener('input', () => {
 addEventListener('storage', update);
 // Coming back from the settings page via the back button can restore this
 // page from the back/forward cache, without running any of the above again.
+// Next ship: the same stored choice as the settings (longship, the default, is removed).
+document.getElementById('next-ship').addEventListener('click', () => {
+    const next = SHIPS[(SHIPS.indexOf(document.documentElement.dataset.ship) + 1) % SHIPS.length];
+    if (next === 'longship') localStorage.removeItem('ship');
+    else localStorage.setItem('ship', next);
+    applyTheme();
+});
 addEventListener('pageshow', (e) => { if (e.persisted) { applyTheme(); applyI18n(); update(); } });
 applyI18n();
 update();

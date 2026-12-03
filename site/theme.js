@@ -23,4 +23,5 @@
     light.addEventListener('change', applyTheme);
     addEventListener('storage', applyTheme);
     window.applyTheme = applyTheme;
+    window.SHIPS = SHIPS;
 })();
