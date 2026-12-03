@@ -1,7 +1,7 @@
 // Settings live in localStorage: `theme` ("norse"/"normal"/"hacker"),
-// `doubles` ("both"/"once"), `th` ("thorn"/"t") and `lang` ("auto"/"nb"/"nn"/"is"/"en"). Changes apply immediately, here and in any
+// `doubles` ("both"/"once"), `th` ("thorn"/"t"), `ship` (Norse theme: "longship"/"gokstad"/"oseberg"/"knarr"/"faering") and `lang` ("auto"/"nb"/"nn"/"is"/"en"). Changes apply immediately, here and in any
 // other open tab (via the storage event).
-const DEFAULTS = { theme: 'norse', doubles: 'both', th: 'thorn', lang: 'auto' };
+const DEFAULTS = { theme: 'norse', doubles: 'both', th: 'thorn', ship: 'longship', lang: 'auto' };
 
 function render() {
     for (const [key, fallback] of Object.entries(DEFAULTS)) {
@@ -17,7 +17,7 @@ document.addEventListener('change', (e) => {
     if (!(name in DEFAULTS)) return;
     if (value === DEFAULTS[name]) localStorage.removeItem(name);
     else localStorage.setItem(name, value);
-    if (name === 'theme') applyTheme();
+    if (name === 'theme' || name === 'ship') applyTheme();
     if (name === 'lang') applyI18n();
 });
 

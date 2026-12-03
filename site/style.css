@@ -116,6 +116,13 @@
     --hair-fair: #d8a743;
     --hair-dark: #4a2e17;
     --oar: #b98a52;
+    --shield-yellow: #e2b23a;
+    --shield-black: #2b2420;
+    --carving: #c99a5a;
+    --cargo: #8f6a3c;
+    --wool: #f4ecda;
+    --gull: #f7f3ea;
+    --sail-rust: #b4532d;
     color-scheme: light;
 }
 
@@ -309,7 +316,7 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
 .footer p { margin: 0.25rem 0; }
 
 /* The longship scene is only part of the Norse theme. */
-.scene { display: none; }
+.scene, .ship-name { display: none; }
 
 /* ---------- Settings ---------- */
 
@@ -325,6 +332,9 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
     color: var(--muted);
 }
 .choices .hint { clear: both; margin: -0.25rem 0.5rem 0.5rem; font-size: 0.9rem; color: var(--muted); }
+/* The ship only belongs to the Norse theme. */
+.choices#ship { display: none; }
+[data-theme="norse"] .choices#ship { display: block; }
 /* Arriving from the double-letters notice. */
 .choices:target { outline: 2px solid var(--accent); outline-offset: 3px; }
 .choice {
@@ -429,6 +439,22 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
 [data-theme="norse"] .runes { font-weight: 600; letter-spacing: 0.04em; }
 [data-theme="norse"] .share { border: 1px solid var(--accent); }
 
+/* One ship at a time, chosen in the settings (`ship`, set on <html> by theme.js). */
+.scene .ship, .ship-name span { display: none; }
+[data-ship="longship"] :is(.scene, .ship-name) .ship-longship,
+[data-ship="gokstad"] :is(.scene, .ship-name) .ship-gokstad,
+[data-ship="oseberg"] :is(.scene, .ship-name) .ship-oseberg,
+[data-ship="knarr"] :is(.scene, .ship-name) .ship-knarr,
+[data-ship="faering"] :is(.scene, .ship-name) .ship-faering { display: inline; }
+[data-theme="norse"] .ship-name {
+    display: block;
+    margin: 0.2rem 0 -0.3rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted);
+    text-align: center;
+}
+
 [data-theme="norse"] .scene {
     display: block;
     width: 100%;
@@ -467,6 +493,24 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
 .scene .steer { stroke: var(--oar); stroke-width: 3; }
 .scene .steer-blade { fill: var(--oar); }
 /* Rowers share one drawing; each look sets its own colours. */
+.scene .ports.shut circle { fill: var(--oar); stroke: var(--wood-dark); stroke-width: 0.8; }
+.scene .shields circle.gk-a { fill: var(--shield-yellow); }
+.scene .shields circle.gk-b { fill: var(--shield-black); }
+.scene .snake { fill: var(--wood); }
+.scene .carving { fill: none; stroke: var(--carving); stroke-width: 1.2; }
+.scene .sail-rust { fill: var(--sail-rust); }
+.scene .seam { fill: none; stroke: var(--wood-dark); stroke-width: 0.6; opacity: 0.35; }
+.scene .seam.light { stroke: var(--sail-a); opacity: 0.4; }
+.scene .barrel, .scene .bale { fill: var(--cargo); stroke: var(--wood-dark); stroke-width: 1; }
+.scene .bale { fill: var(--sail-a); }
+.scene .hoop { fill: none; stroke: var(--wood-dark); stroke-width: 1.2; }
+.scene .wool { fill: var(--wool); stroke: var(--wood-dark); stroke-width: 0.8; }
+.scene .sheep-head { fill: var(--wood-dark); stroke: var(--wood-dark); stroke-width: 1.2; stroke-linecap: round; }
+.scene .sheep-eye { fill: var(--wool); }
+.scene .gull-body { fill: var(--gull); stroke: var(--wood-dark); stroke-width: 0.8; }
+.scene .gull-wing, .scene .gull-tail { fill: var(--steel); }
+.scene .gull-beak { fill: var(--sky-sun); }
+.scene .thole { stroke: var(--wood-dark); stroke-width: 2; }
 .scene .rower { --r-tunic: var(--tunic); --r-top: var(--steel); --r-hair: var(--beard); --r-beard: var(--beard); }
 .scene .rower.alt { --r-tunic: var(--tunic-b); }
 .scene .rower.fair { --r-top: var(--hair-fair); --r-hair: var(--hair-fair); --r-beard: var(--hair-fair); }
@@ -495,7 +539,10 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
     .scene .wave-back { animation: drift 16s linear infinite; }
     .scene .wave-front { animation: drift 11s linear infinite reverse; }
     .scene .oar { animation: row-oar 2.6s ease-in-out infinite; }
-    .scene .rower { animation: row-lean 2.6s ease-in-out infinite; }
+    .scene .rower:not(.still) { animation: row-lean 2.6s ease-in-out infinite; }
+    /* Ships under sail heel a little more and the sail fills and eases. */
+    .scene .ship.sailing { animation: bob 5.2s ease-in-out infinite, heel 8.1s ease-in-out infinite; }
+    .scene .billow { transform-box: fill-box; transform-origin: 50% 0; animation: billow 3.7s ease-in-out infinite; }
 }
 /* The boat goes right, so the drive sweeps the blades left through the water
    while the rowers lean back towards the bow. On the way back the blades are
@@ -520,6 +567,14 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
 @keyframes sway {
     0%, 100% { rotate: -1.2deg; }
     50% { rotate: 1.2deg; }
+}
+@keyframes heel {
+    0%, 100% { rotate: -0.6deg; }
+    50% { rotate: 2.2deg; }
+}
+@keyframes billow {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.025, 1.015); }
 }
 @keyframes drift {
     from { transform: translateX(0); }

@@ -60,3 +60,23 @@ test('th is ᚦ by default, ᛏ with the setting; typed þ and ð are always ᚦ
         }
     }
 });
+
+test('every ship in the settings has a drawing, a caption and texts in every language', () => {
+    const read = (f) => readFileSync(new URL(`../site/${f}`, import.meta.url), 'utf8');
+    const settings = read('settings.html'), index = read('index.html');
+    const ships = [...settings.matchAll(/name="ship" value="([a-z]+)"/g)].map((m) => m[1]);
+    assert.ok(ships.length >= 5, 'ships in settings');
+    // i18n.js is a browser script; give it its own context with a stub listener.
+    const i18n = vm.createContext({ addEventListener() {} });
+    vm.runInContext(read('i18n.js'), i18n);
+    const I18N = vm.runInContext('I18N', i18n);
+    for (const ship of ships) {
+        assert.match(index, new RegExp(`<g class="ship ship-${ship}[ "]`), `drawing for ${ship}`);
+        assert.match(index, new RegExp(`<span class="ship-${ship}" data-i18n=`), `caption for ${ship}`);
+        assert.match(read('theme.js'), new RegExp(`'${ship}'`), `theme.js knows ${ship}`);
+        const key = 'ship' + ship[0].toUpperCase() + ship.slice(1);
+        for (const [lang, strings] of Object.entries(I18N)) {
+            for (const k of [key, key + 'Hint', key + 'Caption']) assert.ok(strings[k], `${lang}.${k}`);
+        }
+    }
+});
