@@ -70,6 +70,8 @@ test('every ship in the settings has a drawing, a caption and texts in every lan
     const i18n = vm.createContext({ addEventListener() {} });
     vm.runInContext(read('i18n.js'), i18n);
     const I18N = vm.runInContext('I18N', i18n);
+    for (const [lang, strings] of Object.entries(I18N)) assert.ok(strings.nextShip, `${lang}.nextShip`);
+    assert.match(index, /id="next-ship"/, 'next ship button');
     for (const ship of ships) {
         assert.match(index, new RegExp(`<g class="ship ship-${ship}[ "]`), `drawing for ${ship}`);
         assert.match(index, new RegExp(`<span class="ship-${ship}" data-i18n=`), `caption for ${ship}`);

@@ -223,6 +223,22 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
     color: var(--muted);
     text-align: center;
 }
+/* Steps to the next ship, the same as picking it in the settings. */
+.next-ship {
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.6rem;
+    font: inherit;
+    font-style: normal;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.next-ship:hover { filter: brightness(1.1); }
 
 .input-card { padding: 1.25rem; margin-bottom: 1.5rem; }
 .input-card label {
@@ -443,7 +459,7 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
 [data-theme="norse"] .share { border: 1px solid var(--accent); }
 
 /* One ship at a time, chosen in the settings (`ship`, set on <html> by theme.js). */
-.scene .ship, .ship-name span { display: none; }
+.scene .ship, .ship-name > span { display: none; }
 [data-ship="longship"] :is(.scene, .ship-name) .ship-longship,
 [data-ship="gokstad"] :is(.scene, .ship-name) .ship-gokstad,
 [data-ship="oseberg"] :is(.scene, .ship-name) .ship-oseberg,
